@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview a Cricut Joy insert card without Design Space · KindCut</title>
+  <meta name="description" content="Preview the pen and blade paths for a heart insert card in KindCut 2.1.0 on an Apple silicon Mac with an original Cricut Joy.">
+  <link rel="canonical" href="https://desm-it.github.io/KindCut/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KindCut">
+  <meta property="og:title" content="Preview a Cricut Joy insert card without Design Space · KindCut">
+  <meta property="og:description" content="Preview the pen and blade paths for a heart insert card in KindCut 2.1.0 on an Apple silicon Mac with an original Cricut Joy.">
+  <meta property="og:url" content="https://desm-it.github.io/KindCut/">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the guide</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">KindCut</a>
+      <nav aria-label="Guide navigation">
+        <a href="#preview">Preview steps</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="https://github.com/desm-it/KindCut">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Original Cricut Joy · Apple silicon Mac</p>
+          <h1 id="page-title">Preview a Cricut Joy insert card without Design Space</h1>
+          <p class="lede">Start with KindCut’s heart card template. See what the pen will write and what the blade will cut before you load a mat.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/desm-it/KindCut/releases/tag/2.1.0">Download KindCut 2.1.0</a>
+            <a class="button secondary" href="#preview">See the preview steps</a>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <img src="./hero.svg" width="640" height="504" alt="An insert card with a heart cutout, four corner slots and the words For you.">
+          <figcaption>One card, two tools. The pen writes the message and the blade cuts the heart.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="wrap guide">
+      <section id="preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">A thank-you card for a friend</h2>
+        <p>You’ve got one sheet of cream cardstock left and a scrap of red paper. The idea is to let the red show through a heart, with “For you” written underneath. Before using that last sheet, check whether the message will be drawn or cut.</p>
+        <ol class="steps">
+          <li>
+            <h3>Install KindCut and pair the Joy</h3>
+            <p>Download <strong>KindCut-2.1.0-arm64.dmg</strong> from the release, open it, and drag KindCut into Applications. The release is ad-hoc signed and lacks Apple notarization. See the <a href="https://github.com/desm-it/KindCut/blob/main/README.md#install">macOS install notes</a> if macOS asks for approval. Pair your original Joy in macOS Bluetooth settings and allow Bluetooth access for KindCut when asked.</p>
+          </li>
+          <li>
+            <h3>Open the heart card template</h3>
+            <p>On the welcome screen, find <strong>Or start from a template</strong> and select <strong>Insert card with heart</strong>. It opens a medium 4.25 × 5.5 in insert card with its corner slots enabled. Check the message, heart, and slots on the canvas.</p>
+          </li>
+          <li>
+            <h3>Inspect the pen and blade paths</h3>
+            <p>In the native Joy workflow, <strong>Start cut</strong> opens <strong>Ready to make</strong>. The panel can connect to your paired Joy for setup. Choose your machine if asked. In <strong>Plan</strong>, hover over or tab to the pen tile to see the lettering. Move to the blade tile to see the heart and four corner slots. Clear <strong>Cut corner slots</strong> to compare the preview, then close the panel.</p>
+          </li>
+        </ol>
+        <aside class="note" aria-label="Preview only">
+          <p><strong>Ready to save?</strong> If the pen preview shows “For you” and the cut preview shows the heart and slots, you’ve got the right tools assigned. Stop before loading the mat. Save the project locally as a <code>.kindcut</code> file to use another day.</p>
+        </aside>
+      </section>
+      <section id="compatibility" aria-labelledby="compatibility-title">
+        <h2 id="compatibility-title">Will this work with my Joy?</h2>
+        <p>KindCut’s Native Make workflow in 2.1.0 targets an original Cricut Joy with supported firmware on an Apple silicon Mac. It works without installing Design Space. The Windows build uses the separate SliceBug backend, and other cutter models and matless jobs fall outside this workflow. See the <a href="https://github.com/desm-it/KindCut/blob/2.1.0/docs/native-joy.md">Native Make setup and limits</a>.</p>
+        <p>The <a href="https://github.com/desm-it/KindCut/releases/tag/2.1.0">2.1.0 release notes</a> record a setup check on an original Joy that reached the prompt to load the mat. They leave physical cuts and CardMat alignment unverified.</p>
+        <h3>Can I keep my artwork on my Mac?</h3>
+        <p>A crafter on <a href="https://www.reddit.com/r/cricut/comments/1sujzwi/any_way_to_design_offline_with_design_space/">Reddit’s r/cricut</a> asked how to design without uploading their artwork. With KindCut, you can keep your card on your Mac, including designs you make from your own SVGs. The original post was about an Explore 5. The Native Make steps here apply only to the original Joy.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Find current releases and setup instructions in the <a href="https://github.com/desm-it/KindCut">KindCut repository</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

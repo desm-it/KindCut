@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="504" viewBox="0 0 640 504">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#688873" stroke-opacity=".22"/>
+    </pattern>
+    <pattern id="paper" width="17" height="11" patternUnits="userSpaceOnUse">
+      <path d="M1 4h3m8 4h2" stroke="#a77149" stroke-opacity=".15" stroke-linecap="round"/>
+    </pattern>
+    <linearGradient id="card" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fffcef"/><stop offset="1" stop-color="#f8eaca"/>
+    </linearGradient>
+  </defs>
+  <rect x="17" y="12" width="606" height="478" rx="28" fill="#dbebd9" stroke="#76927c" stroke-width="2"/>
+  <rect x="39" y="33" width="562" height="436" rx="14" fill="url(#grid)" stroke="#91aa95"/>
+  <g fill="#4a6b55">
+    <circle cx="40" cy="33" r="3"/><circle cx="601" cy="33" r="3"/>
+    <circle cx="40" cy="469" r="3"/><circle cx="601" cy="469" r="3"/>
+  </g>
+  <g transform="rotate(-8 336 252)">
+    <rect x="182" y="71" width="301" height="369" rx="13" fill="#496d53" opacity=".17" transform="translate(9 12)"/>
+    <rect x="185" y="75" width="295" height="362" rx="12" fill="#b6513e"/>
+    <path d="M185 75h295v362H185z" fill="url(#paper)"/>
+    <path fill="url(#card)" stroke="#d7bb8d" stroke-width="1.5" fill-rule="evenodd" d="M194 67h273q10 0 10 10v342q0 10-10 10H194q-10 0-10-10V77q0-10 10-10z
+      M330 281c-19-16-83-54-83-96 0-39 49-54 76-20l7 9 7-9c27-34 76-19 76 20 0 42-64 80-83 96z"/>
+    <path d="m210 124 31-31m179 0 31 31M210 373l31 30m179 0 31-30" fill="none" stroke="#bc624b" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M230 423h191" stroke="#fff9e8" stroke-opacity=".7"/>
+    <text x="332" y="346" fill="#294936" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="54">For you</text>
+  </g>
+  <g fill="none" stroke="#3c654d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M165 349h20l72 4m145-166 87 26 18 19m-54 142 42 27 20 19" stroke-dasharray="3 5"/>
+    <circle cx="257" cy="353" r="3" fill="#3c654d"/><circle cx="402" cy="187" r="3" fill="#3c654d"/><circle cx="453" cy="374" r="3" fill="#3c654d"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-weight="680" font-size="15" fill="#234533">
+    <rect x="49" y="331" width="116" height="35" rx="17.5" fill="#f3f8ef"/><text x="107" y="354" text-anchor="middle">Pen lettering</text>
+    <rect x="505" y="214" width="105" height="35" rx="17.5" fill="#f3f8ef"/><text x="557" y="237" text-anchor="middle">Heart cutout</text>
+    <rect x="504" y="409" width="110" height="35" rx="17.5" fill="#f3f8ef"/><text x="559" y="432" text-anchor="middle">Corner slots</text>
+  </g>
+</svg>
