@@ -5,11 +5,13 @@
 <h1 align="center">KindCut</h1>
 
 <p align="center">
-  A calm, local-first desktop design app for simple cards, decals, labels, and pen-friendly craft projects.
+  A local-first desktop design app for cards, decals, labels, and pen projects. Preview cut and pen layers on a real-size mat.
 </p>
 
 <p align="center">
-  <a href="https://github.com/desm-it/KindCut/releases/latest"><strong>Download latest release</strong></a>
+  <a href="https://desm-it.github.io/KindCut/"><strong>Preview a Cricut Joy insert card</strong></a>
+  ·
+  <a href="https://github.com/desm-it/KindCut/releases/latest">Download latest release</a>
   ·
   <a href="#install">Install</a>
   ·
@@ -17,6 +19,15 @@
   ·
   <a href="#build-from-source">Build from source</a>
 </p>
+
+## Preview your first card
+
+Making a card for a friend? The heart template shows where the colored insert peeks through, where four corner slots hold it, and where the pen writes “For you.”
+
+1. [Install KindCut](#install). On the welcome screen, find **Or start from a template** and select **Insert card with heart**. It opens a medium 4.25 × 5.5 in insert card with its corner slots enabled.
+2. With the native backend active, **Start cut** opens **Ready to make**. The panel can connect to a paired Joy for setup. In **Plan**, hover over or tab to the pen and blade tiles to inspect the lettering, heart, and slots. Clear **Cut corner slots** to compare the preview, then close the panel before loading a mat.
+
+Native Make supports the original Cricut Joy with compatible firmware on Apple silicon Macs and works without Design Space. The Windows build uses the separate SliceBug backend. Other cutter models and matless jobs are outside the native workflow. [Step-by-step card guide](https://desm-it.github.io/KindCut/) · [Native Make setup and limits](docs/native-joy.md)
 
 ## Why KindCut
 
@@ -49,7 +60,7 @@ Download the latest release from the [KindCut releases page](https://github.com/
 3. Drag `KindCut` into `Applications`.
 4. Open KindCut from `Applications`.
 
-If macOS says the app cannot be opened because it is from an unidentified developer, open it once from Finder with right-click, then choose **Open**. Release signing is planned, but the current public builds are unsigned.
+The [2.1.0 macOS build](https://github.com/desm-it/KindCut/releases/tag/2.1.0) is ad-hoc signed and lacks Apple notarization. macOS may ask for approval. Use the installer from the official release page.
 
 ### Windows
 
@@ -57,17 +68,11 @@ If macOS says the app cannot be opened because it is from an unidentified develo
 2. Run the installer.
 3. Open KindCut from the Start menu or desktop shortcut.
 
-If Windows SmartScreen warns about the app, choose **More info**, then **Run anyway** only if the file came from the official release page.
+Windows SmartScreen may flag the installer. If you see a warning, check that your download came from the official release page.
 
 ## First Run
 
-1. Pick a language.
-2. Start a new project or open an existing `.kindcut` file.
-3. On macOS Apple Silicon with an original Joy, use the app-owned Native Make workflow; see [Native Joy setup and limits](docs/native-joy.md). No Design Space installation/import is needed for that native route.
-4. The separately selected legacy SliceBug route retains its own helper/bootstrap requirements.
-5. Read the current release notes before device use; loading, every tool Start and unloading remain explicit.
-
-After that, KindCut can prepare project handoff locally. It will not start a real machine action without an explicit preview and confirmation flow.
+Pick a language, then open a template, start a new project, or open a saved `.kindcut` file. Before device use, read the [current release notes](https://github.com/desm-it/KindCut/releases/latest) and check the setup requirements for your backend. Native Make can prepare project handoff locally. The legacy SliceBug workflow has its own helper setup. Loading, each tool start, and unloading remain separate actions.
 
 ## Diagnostics
 
