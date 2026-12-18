@@ -122,6 +122,11 @@ h1 {
   font-weight: 720;
 }
 .steps > li p:last-child, .note p:last-child { margin-bottom: 0; }
+.steps > li[id] { scroll-margin-top: 1rem; }
+.workspace { margin: 1.25rem 0 0; }
+.workspace a { display: block; cursor: zoom-in; }
+.workspace img { width: 100%; }
+.workspace figcaption { margin-top: .55rem; font-size: .9rem; line-height: 1.5; color: var(--muted); }
 .note { margin-top: 1.4rem; padding: .9rem 1.2rem; border-inline-start: .22rem solid var(--accent); background: var(--soft); }
 .note > :first-child { margin-top: 0; }
 pre { padding: .8rem 1rem; overflow-x: auto; border: 1px solid var(--line); border-radius: .35rem; background: var(--soft); }
@@ -144,6 +149,7 @@ code { font-family: ui-monospace, monospace; font-size: .92em; }
   .actions a { font-size: .9rem; }
   .guide > section { margin-top: 1.25rem; }
   .guide { padding-bottom: 3rem; }
+  .workspace { margin-left: -3.2rem; }
 }
 @media print {
   .site-header nav, .actions, .site-footer { display: none; }

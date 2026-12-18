@@ -6,6 +6,9 @@
     <pattern id="paper" width="17" height="11" patternUnits="userSpaceOnUse">
       <path d="M1 4h3m8 4h2" stroke="#a77149" stroke-opacity=".15" stroke-linecap="round"/>
     </pattern>
+    <pattern id="pen-lines" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 2H4" stroke="#294936" stroke-width="1.2"/>
+    </pattern>
     <linearGradient id="card" x2="1" y2="1" gradientUnits="objectBoundingBox">
       <stop stop-color="#fffcef"/><stop offset="1" stop-color="#f8eaca"/>
     </linearGradient>
@@ -24,7 +27,7 @@
       M330 281c-19-16-83-54-83-96 0-39 49-54 76-20l7 9 7-9c27-34 76-19 76 20 0 42-64 80-83 96z"/>
     <path d="m210 124 31-31m179 0 31 31M210 373l31 30m179 0 31-30" fill="none" stroke="#bc624b" stroke-width="3.5" stroke-linecap="round"/>
     <path d="M230 423h191" stroke="#fff9e8" stroke-opacity=".7"/>
-    <text x="332" y="346" fill="#294936" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="54">For you</text>
+    <text x="332" y="346" fill="url(#pen-lines)" stroke="#294936" stroke-width="1.2" stroke-linejoin="round" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-style="italic" font-size="54">For you</text>
   </g>
   <g fill="none" stroke="#3c654d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M165 349h20l72 4m145-166 87 26 18 19m-54 142 42 27 20 19" stroke-dasharray="3 5"/>

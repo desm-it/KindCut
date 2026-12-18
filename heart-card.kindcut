@@ -1,0 +1,108 @@
+{
+  "format": "kindcut-project",
+  "version": 1,
+  "name": "Heart insert card",
+  "savedAt": "2026-12-18T18:13:41.221Z",
+  "workspace": {
+    "selectedMaterialId": 535,
+    "selectedMatPreset": "joy-card",
+    "measurementUnit": "cm",
+    "tools": [
+      {
+        "id": "pen-1",
+        "color": "#294936",
+        "type": "pen"
+      },
+      {
+        "id": "cut-1",
+        "color": "#b6513e",
+        "type": "cut"
+      }
+    ],
+    "paperColor": "#fff5dc",
+    "cardSize": "medium",
+    "insertSlots": true
+  },
+  "importedSvgs": [],
+  "selectedSvgId": null,
+  "importedSvg": null,
+  "workspaceObjects": [
+    {
+      "id": "template-1797617621100-0",
+      "type": "path",
+      "kind": "shape",
+      "sourceKind": "shape",
+      "shapeKind": "heart",
+      "fileName": "Heart",
+      "fileSize": "KindCut shape",
+      "frame": {
+        "width": 157.48031496062993,
+        "height": 144.88188976377953
+      },
+      "paths": [
+        {
+          "id": "path-1",
+          "d": "M 78.74 34.674 L 78.762 34.236 L 78.915 32.944 L 79.325 30.863 L 80.105 28.098 L 81.355 24.789 L 83.153 21.101 L 85.553 17.22 L 88.583 13.342 L 92.243 9.662 L 96.504 6.366 L 101.31 3.624 L 106.579 1.579 L 112.204 0.345 L 118.059 0 L 124.002 0.587 L 129.883 2.113 L 135.545 4.548 L 140.833 7.833 L 145.598 11.883 L 149.702 16.595 L 153.028 21.852 L 155.477 27.532 L 156.976 33.513 L 157.48 39.684 L 156.976 45.941 L 155.477 52.2 L 153.028 58.394 L 149.702 64.474 L 145.598 70.41 L 140.833 76.188 L 135.545 81.807 L 129.883 87.273 L 124.002 92.601 L 118.059 97.801 L 112.204 102.882 L 106.579 107.845 L 101.31 112.68 L 96.504 117.365 L 92.243 121.867 L 88.583 126.138 L 85.553 130.125 L 83.153 133.764 L 81.355 136.99 L 80.105 139.737 L 79.325 141.945 L 78.915 143.563 L 78.762 144.55 L 78.74 144.882 L 78.718 144.55 L 78.565 143.563 L 78.155 141.945 L 77.375 139.737 L 76.125 136.99 L 74.327 133.764 L 71.928 130.125 L 68.898 126.138 L 65.238 121.867 L 60.976 117.365 L 56.17 112.68 L 50.901 107.845 L 45.277 102.882 L 39.422 97.801 L 33.478 92.601 L 27.597 87.273 L 21.935 81.807 L 16.647 76.188 L 11.883 70.41 L 7.778 64.474 L 4.452 58.394 L 2.004 52.2 L 0.505 45.941 L 0 39.684 L 0.505 33.513 L 2.004 27.532 L 4.452 21.852 L 7.778 16.595 L 11.883 11.883 L 16.647 7.833 L 21.935 4.548 L 27.597 2.113 L 33.478 0.587 L 39.422 0 L 45.277 0.345 L 50.901 1.579 L 56.17 3.624 L 60.976 6.366 L 65.238 9.662 L 68.898 13.342 L 71.928 17.22 L 74.327 21.101 L 76.125 24.789 L 77.375 28.098 L 78.155 30.863 L 78.565 32.944 L 78.718 34.236 Z",
+          "fill": "none",
+          "stroke": "#b6513e",
+          "strokeWidth": "1.5",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        }
+      ],
+      "transform": {
+        "x": 91.25984251968505,
+        "y": 107.08661417322836,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "mirrorX": false,
+        "mirrorY": false
+      },
+      "cornerRadius": 0
+    },
+    {
+      "id": "template-1797617621100-1",
+      "type": "path",
+      "kind": "text",
+      "sourceKind": "text",
+      "fileName": "For you",
+      "fileSize": "",
+      "frame": {
+        "width": 219,
+        "height": 68
+      },
+      "paths": [],
+      "transform": {
+        "x": 60.5,
+        "y": 296.5590551181103,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotation": 0,
+        "mirrorX": false,
+        "mirrorY": false
+      },
+      "textContent": {
+        "text": "For you",
+        "fontFamily": "Georgia",
+        "fontSize": 52,
+        "fontWeight": "bold",
+        "fontStyle": "italic",
+        "textDecoration": "none",
+        "textAlign": "center",
+        "letterSpacing": 0,
+        "lineHeight": 1.25,
+        "color": "#294936",
+        "singleLine": false
+      },
+      "penFill": {
+        "enabled": true,
+        "pattern": "lines",
+        "density": 30,
+        "angle": 45,
+        "dotStyle": "circle"
+      }
+    }
+  ],
+  "selectedObjectId": "template-1797617621100-0"
+}
