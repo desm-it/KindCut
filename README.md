@@ -25,7 +25,12 @@
 Making a card for a friend? The heart template shows where the colored insert peeks through, where four corner slots hold it, and where the pen writes “For you.”
 
 1. [Install KindCut](#install). On the welcome screen, find **Or start from a template** and select **Insert card with heart**. It opens a medium 4.25 × 5.5 in insert card with its corner slots enabled.
-2. With the native backend active, **Start cut** opens **Ready to make**. The panel can connect to a paired Joy for setup. In **Plan**, hover over or tab to the pen and blade tiles to inspect the lettering, heart, and slots. Clear **Cut corner slots** to compare the preview, then close the panel before loading a mat.
+
+2. Select “For you” and turn off **Single line (pen)** under **Text → More options**. Switch on **Fill (pen)** and choose **Lines** at **30%** density and **45°**. [See the pen settings and download the example card](https://desm-it.github.io/KindCut/#pen-fill).
+
+   ![KindCut workspace with a red heart, four corner slots and diagonal green pen lines inside “For you”](docs/assets/readme-feature.png)
+
+3. With the native backend active, **Start cut** opens **Ready to make**. The panel can connect to a paired Joy for setup. In **Plan**, hover over or tab to the pen and blade tiles to inspect the lettering, heart, and slots. Clear **Cut corner slots** to compare the preview, then close the panel before loading a mat.
 
 Native Make supports the original Cricut Joy with compatible firmware on Apple silicon Macs and works without Design Space. The Windows build uses the separate SliceBug backend. Other cutter models and matless jobs are outside the native workflow. [Step-by-step card guide](https://desm-it.github.io/KindCut/) · [Native Make setup and limits](docs/native-joy.md)
 
@@ -44,10 +49,6 @@ KindCut is built for a simple flow: describe or import an idea, place it on a re
 ## Development Note
 
 KindCut is maintained by an experienced developer, but this codebase is intentionally 100% vibe coded / AI generated. Treat the source with the same practical curiosity that shaped it: review changes carefully, keep hardware actions explicit, and expect the project to improve through hands-on testing.
-
-## Screenshots
-
-![KindCut card workspace](docs/assets/readme-feature.png)
 
 ## Install
 
