@@ -86,22 +86,26 @@ h1 {
   color: var(--muted);
   font-size: clamp(1rem, 1.6vw, 1.125rem);
 }
-.downloads { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: 1.35rem; }
-.downloads a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  font-size: .95rem;
+.downloads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.75rem), 1fr));
+  gap: .75rem;
+  margin-top: 1.5rem;
 }
 .download-app {
-  gap: .55rem;
-  padding: .8rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  font-size: .95rem;
+  gap: .65rem;
+  padding: .75rem .65rem;
   background: var(--accent);
   color: #fff;
-  border-radius: .45rem;
-  font-weight: 680;
+  border-radius: .5rem;
+  font-weight: 650;
   line-height: 1.35;
+  text-align: center;
   text-decoration: none;
 }
 .download-app svg { flex: none; }
@@ -157,8 +161,7 @@ code { font-family: ui-monospace, monospace; font-size: .92em; }
   .brand { font-size: 1.25rem; }
   .site-header nav { column-gap: .85rem; }
   .site-header nav a { font-size: .85rem; }
-  .downloads { margin-top: 1.1rem; gap: 0; }
-  .downloads a { width: 100%; }
+  .downloads { grid-template-columns: 1fr; margin-top: 1.25rem; gap: .625rem; }
   .guide > section { margin-top: 1.25rem; }
   .guide { padding-bottom: 3rem; }
   .workspace { margin-left: -3.2rem; }
