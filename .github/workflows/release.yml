@@ -30,12 +30,12 @@ jobs:
         run: echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
 
       - name: Check out KindCut
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.release.tag_name || inputs.release_tag || github.ref }}
 
       - name: Check out SliceBug
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           repository: ${{ env.SLICEBUG_REPOSITORY }}
           ref: ${{ env.SLICEBUG_REF }}
@@ -43,13 +43,20 @@ jobs:
           token: ${{ secrets.SLICEBUG_TOKEN || github.token }}
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: '24'
           cache: npm
 
+      - name: Install pinned verification tools for the original 2.2.0 tag
+        if: env.RELEASE_TAG == '2.2.0'
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/verification" --no-save --no-audit --no-fund esbuild@0.27.7
+          echo "NODE_PATH=$RUNNER_TEMP/verification/node_modules" >> "$GITHUB_ENV"
+
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.11'
 
@@ -81,7 +88,7 @@ jobs:
         run: npm run verify:release-assets --workspace @cricut-companion/desktop
 
       - name: Upload mac artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: kindcut-macos-arm64
           path: |
@@ -94,17 +101,20 @@ jobs:
     name: Windows x64
     runs-on: windows-2022
     steps:
+      - name: Preserve LF in older release tags before checkout
+        run: git config --global core.autocrlf false
+
       - name: Configure runner scratch directory
         shell: bash
         run: echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
 
       - name: Check out KindCut
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.release.tag_name || inputs.release_tag || github.ref }}
 
       - name: Check out SliceBug
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           repository: ${{ env.SLICEBUG_REPOSITORY }}
           ref: ${{ env.SLICEBUG_REF }}
@@ -112,19 +122,19 @@ jobs:
           token: ${{ secrets.SLICEBUG_TOKEN || github.token }}
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: '24'
           cache: npm
 
       - name: Check out pinned workflow tools separately from immutable release source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           path: .release-tools
 
       - name: Set up native runtime Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
 
@@ -150,21 +160,18 @@ jobs:
           New-Item -ItemType SymbolicLink -Force -Path packages/joy-runtime/.venv/bin/python.exe -Target $python | Out-Null
 
       - name: Set up legacy SliceBug Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.10'
 
       - name: Check immutable release source with Windows platform harness
         run: npm run test:format --if-present && npm run test:policy --if-present && npm run typecheck && node .release-tools/scripts/run-windows-release-tests.cjs .
 
-      - name: Set up MSVC (x64)
-        uses: ilammy/msvc-dev-cmd@v1
-        with:
-          arch: x64
-
       - name: Build SliceBug Windows helper proxy stub
         shell: cmd
-        run: cl /nologo /O1 /MT vendor\slicebug\windows-helper-proxy\electron_stub.c /Fevendor\slicebug\windows-helper-proxy\electron.exe /Fovendor\slicebug\windows-helper-proxy\electron_stub.obj
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cl /nologo /O1 /MT vendor\slicebug\windows-helper-proxy\electron_stub.c /Fevendor\slicebug\windows-helper-proxy\electron.exe /Fovendor\slicebug\windows-helper-proxy\electron_stub.obj
 
       - name: Build Windows release
         env:
@@ -175,7 +182,7 @@ jobs:
         run: npm run verify:release-assets --workspace @cricut-companion/desktop
 
       - name: Upload Windows artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: kindcut-windows-x64
           path: |
@@ -196,12 +203,16 @@ jobs:
         run: echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
 
       - name: Download artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8.0.2
         with:
           path: release-artifacts
 
       - name: Attach artifacts to GitHub release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ env.RELEASE_TAG }}
-          files: release-artifacts/**/*
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          assets=(release-artifacts/kindcut-*/*)
+          test "${#assets[@]}" -eq 8
+          gh release upload "$RELEASE_TAG" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --clobber
