@@ -22,9 +22,10 @@ class InitializationResult:
 
 
 class JoyInitializer:
-    def __init__(self,channel,store,*,rng=None,include_status_extra=False):
+    def __init__(self,channel,store,*,machine_type=12,rng=None,include_status_extra=False):
         self.channel=channel
         self.store=store
+        self._machine_type=machine_type
         self._rng=os.urandom if rng is None else rng
         self._include_extra=include_status_extra
         self.state='new'
@@ -73,7 +74,7 @@ class JoyInitializer:
             firmware_reply=self._clear_exchange(request('firmware'),deadline)
             firmware=parse_firmware(firmware_reply[2:])
             version=selector_version(firmware['component_i32'],firmware['component_u32'])
-            selected=self.store.select(12,version,identifier)
+            selected=self.store.select(self._machine_type,version,identifier)
             self.state='key-exchange'
             offset=self._rng(1)
             if len(offset)!=1:raise ValueError('Entropy source did not return one byte')

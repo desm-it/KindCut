@@ -1,0 +1,7 @@
+{
+  "include": ["packages/joy-runtime/runtime", "packages/joy-runtime/tests"],
+  "extraPaths": ["packages/joy-runtime/runtime", "packages/joy-runtime/tests"],
+  "exclude": ["**/build", "**/dist", "**/.venv"],
+  "venvPath": "packages/joy-runtime",
+  "venv": ".venv"
+}

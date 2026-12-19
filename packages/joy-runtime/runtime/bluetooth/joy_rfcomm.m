@@ -177,11 +177,13 @@ static BOOL selfTest(void){
 int main(int argc,const char **argv){
     @autoreleasepool{
         BOOL basicTest=NO;
-        if(argc==2&&!strcmp(argv[1],"--devices")){
+        BOOL family = argc==2 && !strcmp(argv[1],"--joy-family");
+        if(family || (argc==2&&!strcmp(argv[1],"--devices"))){
             NSMutableArray *items=[NSMutableArray array];
             for(IOBluetoothDevice *known in [IOBluetoothDevice pairedDevices]){
                 NSString *name=known.name?:@"";
-                if([name rangeOfString:@"^(?:Cricut )?Joy(?:[- ]|$)" options:NSRegularExpressionSearch|NSCaseInsensitiveSearch].location==NSNotFound||[name localizedCaseInsensitiveContainsString:@"xtra"])continue;
+                NSString *pattern=family ? @"^(?:Cricut[ -]+)?(?:Joy|Maker|Explore|Venture)(?:[- ]|$)" : @"^(?:Cricut )?Joy(?:[- ]|$)";
+                if([name rangeOfString:pattern options:NSRegularExpressionSearch|NSCaseInsensitiveSearch].location==NSNotFound||(!family && [name localizedCaseInsensitiveContainsString:@"xtra"]))continue;
                 NSString *address=[known.addressString stringByReplacingOccurrencesOfString:@"-" withString:@":"];
                 if(name.length>128||!address)continue;
                 [items addObject:@{@"name":name,@"address":address,@"paired":@(known.isPaired),@"connected":@(known.isConnected)}];

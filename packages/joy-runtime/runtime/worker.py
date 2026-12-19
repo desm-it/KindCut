@@ -15,9 +15,9 @@ import threading
 from channel import FramedChannel
 from initializer import JoyInitializer
 from materials import MaterialStore,decode_settings8
-from device_profile import load_joy_profile
+from device_profile import load_joy_profile,load_xtra_profile
 from mat_control import control_mat
-from bluetooth.transport import BluetoothTransport
+from bluetooth.transport import create_transport
 
 MAX_LINE=4*1024*1024
 
@@ -94,7 +94,14 @@ class RuntimeService:
         finally:
             self._operation_lock.release()
 
+    def _check_access(self,op):
+        if (self._summary and self._summary.get('machine') == 'cricut_joy_xtra'
+                and op not in ('status','disconnect','probe')):
+            raise PermissionError('Joy Xtra sessions are read-only')
+
     def handle(self,request):
+        if isinstance(request,dict):
+            self._check_access(request.get('op'))
         if type(request) is dict and request.get('op') == 'job':
             return self._job.handle(request)
         if type(request) is dict and request.get('op') == 'loading':
@@ -105,9 +112,15 @@ class RuntimeService:
     def _handle_owned(self,request):
         if not isinstance(request,dict):raise ValueError('Invalid request')
         op=request.get('op')
+        self._check_access(op)
         if op=='probe':
+            xtra_records=0
+            try:xtra_records=load_xtra_profile().record_count
+            except ValueError:pass
             return {'protocol':1,'machine':'cricut_joy','platform':self.platform,
-                    'hardwareAccess':False,'bundledProfile':{'id':'cricut-joy','records':load_joy_profile().record_count,'experimental':True,'cutting':False},'capabilities':['provision','connect','status','mat','disconnect','loading','configuration','calibration','experimentalPenJob']}
+                    'hardwareAccess':False,'bundledProfile':{'id':'cricut-joy','records':load_joy_profile().record_count,'experimental':True,'cutting':False},
+                    'xtraProfile':{'id':'cricut-joy-xtra','records':xtra_records,'experimental':True,'cutting':False,'readonly':True} if xtra_records else None,
+                    'capabilities':['provision','connect','status','mat','disconnect','loading','configuration','calibration','experimentalPenJob']}
         if op=='configuration':
             from joy_configuration_workflow import configuration_request
             return configuration_request(request)
@@ -136,17 +149,27 @@ class RuntimeService:
             address=request.get('address')
             if not isinstance(address,str) or re.fullmatch(r'(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}',address) is None:
                 raise ValueError('Invalid Bluetooth address')
-            if request.get('profileId','cricut-joy')!='cricut-joy':raise ValueError('Unsupported device profile')
-            store=load_joy_profile() if request.get('bundle') is None else _store(request['bundle'])
+            profile_id=request.get('profileId','cricut-joy')
+            if profile_id not in ('cricut-joy','cricut-joy-xtra'):raise ValueError('Unsupported device profile')
+            is_xtra=profile_id=='cricut-joy-xtra'
+            machine_type=19 if is_xtra else 12
+            if is_xtra:
+                if request.get('bundle') is not None:raise ValueError('Xtra requires its bundled profile')
+                store=load_xtra_profile()
+            elif request.get('bundle') is not None:
+                store=_store(request['bundle'])
+            else:
+                store=load_joy_profile()
             transport=(self._transport_factory(address) if self._transport_factory is not None else
-                       BluetoothTransport(address,allow_hardware=True,helper_path=Path(__file__).parent/'bluetooth/joy_rfcomm'))
+                       create_transport(address,platform=self.platform,allow_hardware=True,helper_path=Path(__file__).parent/'bluetooth/joy_rfcomm'))
             self.transport=transport
             try:
                 transport.open()
-                candidate=JoyInitializer(FramedChannel(transport),store)
+                candidate=JoyInitializer(FramedChannel(transport),store,machine_type=machine_type,include_status_extra=is_xtra)
                 self.session=candidate
                 result=candidate.initialize(allow_crypto_reset=True,timeout=request.get('timeout',20))
-                self._summary={'state':'ready','machine':'cricut_joy','firmwareSelector':result.selector,
+                machine_name='cricut_joy_xtra' if is_xtra else 'cricut_joy'
+                self._summary={'state':'ready','machine':machine_name,'firmwareSelector':result.selector,
                                'materialRecord':result.material_record_index,'fallbackUsed':result.used_fallback,
                                'status':_safe_status(result.status)}
                 return self._summary.copy()
@@ -199,6 +222,7 @@ class RuntimeService:
             raise RuntimeError('Native Joy operation lease required')
         if self.session is None or self._summary is None:
             raise RuntimeError('No initialized session')
+        self._check_access('loading')
         from joy_retained_loader import JoyRetainedLoader
         try:
             with JoyRetainedLoader(self.session, exclusive_session=True).loaded_scope(**options) as result:
@@ -250,6 +274,18 @@ def serve(source,output,service):
 
 
 def main():
+    if sys.argv[1:2]==['--xtra-preflight']:
+        if len(sys.argv)>3:return 2
+        from xtra_profile import preflight
+        print(json.dumps(dict(result=preflight(sys.argv[2:]),machine=19,hardwareAccess=False,provisioned=False)))
+        return 0
+    if sys.argv[1:2]==['--joy-xtra-read']:
+        if sys.platform!='darwin' or sys.argv[2:] not in (['firmware'],['status'],['encrypted-session']):return 2
+        from joy_load_test import discover_devices
+        from joy_xtra_diagnostics import run_paired_xtra
+        result=run_paired_xtra(sys.argv[2],devices=lambda: discover_devices(include_xtra=True),transport_for=lambda address:
+            create_transport(address,platform='darwin',allow_hardware=True))
+        print(json.dumps(result,separators=(',',':')));return 0
     service=RuntimeService()
     if sys.argv[1:]==['--stdio']:serve(sys.stdin.buffer,sys.stdout,service);return 0
     if sys.argv[1:] in ([],['--probe']):

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "kindcut-compatibility-research",
+  "model": {
+    "name": "Cricut Joy Xtra",
+    "machineType": 19,
+    "machineEnum": "CUPIDXL_MT"
+  },
+  "firmware": {
+    "reportedVersion": null,
+    "selection": null
+  },
+  "kindCutSupport": {
+    "status": "research-only",
+    "runtimeProfileAvailable": false,
+    "encryptedSessionVerified": false
+  }
+}

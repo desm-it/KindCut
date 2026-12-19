@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "profileId": "cricut-joy-xtra",
+  "machine": 19,
+  "protocol": "joy-v1",
+  "transport": "BluetoothSPP",
+  "capabilities": {
+    "status": true,
+    "readonly": true,
+    "matControl": false,
+    "cuts": false
+  },
+  "experimental": true,
+  "initializationRecords": [
+    {
+      "machineType": 19,
+      "lower": 8.489999771118164,
+      "upper": 999.0,
+      "odd": false,
+      "reverse": false,
+      "mix": false,
+      "rawBase64": "jCOSEdZrNVuQmLGd7RTJ/aQfdFynwZmYMU/KGGIUq01jvnvtgoIRJ5oHCs3NdWGHTlOy2yCY9OacFNm/3AFT2g=="
+    }
+  ]
+}

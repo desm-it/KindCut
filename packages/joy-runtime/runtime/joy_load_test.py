@@ -64,9 +64,9 @@ def select_device(devices):
     return candidates[0]
 
 
-def discover_devices():
+def discover_devices(*, include_xtra=False):
     helper = Path(__file__).parent / 'bluetooth' / 'joy_rfcomm'
-    result = subprocess.run([str(helper), '--devices'], check=True, capture_output=True,
+    result = subprocess.run([str(helper), '--joy-family' if include_xtra else '--devices'], check=True, capture_output=True,
                             text=True, timeout=8)
     if len(result.stdout) > 65536:
         raise ValueError('Device list too large')

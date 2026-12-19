@@ -88,6 +88,8 @@ class JoyLoadingTask:
         if not self.owner._operation_lock.acquire(blocking=False):
             raise RuntimeError('Native Joy session operation already owned')
         try:
+            if (self.owner._summary or {}).get('machine') == 'cricut_joy_xtra':
+                raise PermissionError('Joy Xtra sessions are read-only')
             session = self.owner.session
             result = getattr(session, 'result', None)
             if (session is None or self.owner._summary is None or session.state != 'ready'
