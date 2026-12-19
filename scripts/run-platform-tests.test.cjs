@@ -47,6 +47,14 @@ test('canonical discovery includes Python and all declared JS workspaces without
   assert.ok(plan.find((p) => p.name === '@cricut-companion/desktop').excluded.length);
 });
 
+test('Windows exclusions reach Vitest before the desktop shell test', () => {
+  const { desktopCommands } = require('./run-platform-tests.cjs');
+  const script = require('../apps/desktop/package.json').scripts.test;
+  const [first, second] = desktopCommands(script, ['--exclude', 'src/shell/example.test.ts']);
+  assert.deepEqual(first, ['run', '--passWithNoTests', '--exclude', 'src/shell/example.test.ts']);
+  assert.deepEqual(second, ['scripts/prepare-shell-output.test.cjs']);
+});
+
 test('honors the current Python workspace test script while retaining old tagged-suite compatibility', () => {
   const dir = fs.mkdtempSync(
     path.join(process.env.TMPDIR || os.tmpdir(), 'kindcut-policy-python-'),

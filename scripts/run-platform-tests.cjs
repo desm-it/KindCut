@@ -99,6 +99,11 @@ suite=unittest.TestLoader().loadTestsFromNames(modules);result=unittest.TextTest
     },
   );
 }
+function desktopCommands(script, filters) {
+  if (script !== 'vitest run --passWithNoTests && node scripts/prepare-shell-output.test.cjs')
+    throw Error('Review desktop test script before applying platform exclusions');
+  return [['run', '--passWithNoTests', ...filters], ['scripts/prepare-shell-output.test.cjs']];
+}
 function runAll({ directory = root, platform = process.platform } = {}) {
   const plan = testPlan(directory, { platform });
   console.log('Discovered test workspaces:', plan.map((p) => p.workspace).join(', '));
@@ -118,16 +123,21 @@ function runAll({ directory = root, platform = process.platform } = {}) {
         }
         if (!/\bvitest\b/.test(pkg.scripts.test))
           throw Error(`Classified tests need a supported runner: ${p.workspace}`);
-        args.push(
-          '--',
-          ...p.excluded.flatMap((e) => ['--exclude', e.file.replaceAll(path.sep, '/')]),
-        );
+        const filters = p.excluded.flatMap((e) => ['--exclude', e.file.replaceAll(path.sep, '/')]);
+        if (p.name === '@cricut-companion/desktop' && pkg.scripts.test.includes('&&')) {
+          const [vitest, shell] = desktopCommands(pkg.scripts.test, filters);
+          runNpm(['exec', '--workspace', p.name, '--', 'vitest', ...vitest], directory);
+          execute(process.execPath, shell, path.join(directory, p.workspace));
+          continue;
+        }
+        args.push('--', ...filters);
       }
       runNpm(args, directory);
     }
   }
 }
 module.exports = {
+  desktopCommands,
   discoverWorkspaces,
   exclusionsFor,
   testPlan,
